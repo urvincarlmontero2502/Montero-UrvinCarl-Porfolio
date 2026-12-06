@@ -3,7 +3,7 @@
     "fullName": "Urvin Carl M. Montero",
     "role": "Information Technology Student & Full-Stack Web Developer",
     "tagline": "Building practical web systems, clean databases, and responsive user interfaces.",
-    "profileImage": "images/profile.jpg",
+    "profileImage": "images/profile.png",
     "profileAlt": "Portrait of Urvin Carl M. Montero",
     "ctaLabel": "Explore My Projects",
     "ctaLink": "#projects",
@@ -33,11 +33,7 @@
     },
     {
       "category": "Backend & Databases",
-      "items": [
-        "PHP & Laravel",
-        "PostgreSQL & MySQL",
-        "RESTful APIs & JSON"
-      ]
+      "items": ["PHP & Laravel", "PostgreSQL & MySQL", "RESTful APIs & JSON"]
     },
     {
       "category": "Tools & Deployment",
@@ -54,30 +50,30 @@
       "title": "Municipal Facility & Utility Vehicle Scheduling System",
       "category": "Web Systems",
       "description": "Web-based real-time scheduling application built for coordinating municipal facilities and utility vehicle/equipment requests in Jabonga, Agusan del Norte.",
-      "image": "images/project1.jpg",
+      "image": "images/project1.png",
       "imageAlt": "Interface preview of the Municipal Facility and Utility Vehicle Scheduling System",
       "technologies": ["React", "Laravel", "MySQL", "REST API"],
-      "link": "https://github.com/"
+      "link": "https://jabongascheduler.vercel.app/"
     },
     {
       "id": "intervia-marketplace",
       "title": "Intervia Agricultural Marketplace Concept",
       "category": "Full-Stack",
       "description": "Digital marketplace concept designed to connect local fruit and vegetable farmers in the Caraga region directly with regional buyers.",
-      "image": "images/project2.jpg",
+      "image": "images/project2.png",
       "imageAlt": "Preview of the Intervia agricultural marketplace platform layout",
       "technologies": ["HTML5", "CSS3", "JavaScript", "PostgreSQL"],
-      "link": "https://github.com/"
+      "link": "https://urvincarlmontero2502.github.io/Intervia/"
     },
     {
-      "id": "it110-json-portfolio",
-      "title": "JSON-Driven Personal Portfolio",
-      "category": "Frontend",
-      "description": "Dynamic static portfolio website powered by fetch() and data/portfolio.json with client-side filtering, search, theme toggle, and responsive layout.",
-      "image": "images/project3.jpg",
-      "imageAlt": "Preview of the JSON-driven personal portfolio website",
-      "technologies": ["HTML5", "CSS3", "Vanilla JS", "JSON"],
-      "link": "https://github.com/"
+      "id": "campus-lost-and-found",
+      "title": "Campus Lost & Found Item Tracking System",
+      "category": "Web Systems",
+      "description": "Interactive campus lost-and-found web application featuring found item search and category filtering, item reporting, claim submission, and an admin management dashboard.",
+      "image": "images/project3.png",
+      "imageAlt": "Interface preview of the Campus Lost and Found Item Tracking System",
+      "technologies": ["HTML5", "CSS3", "JavaScript", "LocalStorage"],
+      "link": "https://lostandfound-phi-sage.vercel.app/"
     }
   ],
   "education": [
@@ -100,11 +96,11 @@
     "socialLinks": [
       {
         "label": "GitHub",
-        "url": "https://github.com/"
+        "url": "https://github.com/urvincarlmontero2502"
       },
       {
         "label": "LinkedIn",
-        "url": "https://www.linkedin.com/"
+        "url": "https://www.linkedin.com/in/urvin-montero-a90854326/"
       }
     ]
   }
