@@ -3,7 +3,7 @@ const DATA_URL = "data/portfolio.json";
 const state = {
   data: null,
   selectedCategory: "All",
-  searchQuery: ""
+  searchQuery: "",
 };
 
 const els = {
@@ -11,7 +11,6 @@ const els = {
   statusMessage: document.getElementById("status-message"),
   portfolioContent: document.getElementById("portfolio-content"),
   brandName: document.getElementById("brand-name"),
-  menuToggle: document.getElementById("menu-toggle"),
   primaryNav: document.getElementById("primary-nav"),
   themeToggle: document.getElementById("theme-toggle"),
   heroRole: document.getElementById("hero-role"),
@@ -35,7 +34,7 @@ const els = {
   socialLinks: document.getElementById("social-links"),
   footerText: document.getElementById("footer-text"),
   backToTop: document.getElementById("back-to-top"),
-  navLinks: Array.from(document.querySelectorAll(".nav-link"))
+  navLinks: Array.from(document.querySelectorAll(".nav-link")),
 };
 
 function showLoadingState() {
@@ -48,8 +47,7 @@ function showErrorState(error) {
   els.statusBanner.classList.remove("hidden");
   els.statusBanner.classList.add("is-error");
   els.portfolioContent.classList.add("hidden");
-  els.statusMessage.textContent =
-    `Unable to load portfolio data (${error.message}). Please verify that data/portfolio.json exists and is valid JSON.`;
+  els.statusMessage.textContent = `Unable to load portfolio data (${error.message}). Please verify that data/portfolio.json exists and is valid JSON.`;
 }
 
 function showLoadedState() {
@@ -59,7 +57,9 @@ function showLoadedState() {
 
 function renderPersonalAndHero(info) {
   document.title = info.siteTitle || `${info.fullName} | Portfolio`;
-  els.brandName.textContent = info.fullName;
+  if (els.brandName) {
+    els.brandName.textContent = info.fullName;
+  }
   els.heroRole.textContent = info.role;
   els.heroName.textContent = info.fullName;
   els.heroTagline.textContent = info.tagline;
@@ -67,7 +67,8 @@ function renderPersonalAndHero(info) {
   els.heroCta.setAttribute("href", info.ctaLink || "#projects");
   els.heroImage.src = info.profileImage;
   els.heroImage.alt = info.profileAlt || `${info.fullName} profile photo`;
-  els.footerText.textContent = info.copyright || `© ${new Date().getFullYear()} ${info.fullName}`;
+  els.footerText.textContent =
+    info.copyright || `© ${new Date().getFullYear()} ${info.fullName}`;
 }
 
 function renderAbout(about) {
@@ -111,7 +112,10 @@ function renderSkills(skills) {
 }
 
 function renderProjectFilters(projects) {
-  const categories = ["All", ...new Set(projects.map((p) => p.category).filter(Boolean))];
+  const categories = [
+    "All",
+    ...new Set(projects.map((p) => p.category).filter(Boolean)),
+  ];
   els.projectFilters.innerHTML = "";
 
   categories.forEach((category) => {
@@ -137,7 +141,8 @@ function renderProjects(projects) {
 
   const filtered = projects.filter((project) => {
     const matchesCategory =
-      state.selectedCategory === "All" || project.category === state.selectedCategory;
+      state.selectedCategory === "All" ||
+      project.category === state.selectedCategory;
     const techText = (project.technologies || []).join(" ").toLowerCase();
     const matchesQuery =
       !query ||
@@ -225,8 +230,65 @@ function renderEducation(education) {
   });
 }
 
+function createSocialIcon(label = "") {
+  const key = label.trim().toLowerCase();
+  const svgNS = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(svgNS, "svg");
+  svg.setAttribute("class", "social-icon");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("fill", "none");
+  svg.setAttribute("stroke", "currentColor");
+  svg.setAttribute("stroke-width", "2");
+  svg.setAttribute("stroke-linecap", "round");
+  svg.setAttribute("stroke-linejoin", "round");
+  svg.setAttribute("aria-hidden", "true");
+
+  if (key.includes("github")) {
+    const path = document.createElementNS(svgNS, "path");
+    path.setAttribute(
+      "d",
+      "M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4",
+    );
+    const path2 = document.createElementNS(svgNS, "path");
+    path2.setAttribute("d", "M9 18c-4.51 2-5-2-7-2");
+    svg.append(path, path2);
+    return svg;
+  }
+
+  if (key.includes("linkedin")) {
+    const rect = document.createElementNS(svgNS, "rect");
+    rect.setAttribute("width", "18");
+    rect.setAttribute("height", "18");
+    rect.setAttribute("x", "3");
+    rect.setAttribute("y", "3");
+    rect.setAttribute("rx", "2");
+
+    const p1 = document.createElementNS(svgNS, "path");
+    p1.setAttribute("d", "M8 11v5");
+
+    const p2 = document.createElementNS(svgNS, "path");
+    p2.setAttribute("d", "M8 8v.01");
+
+    const p3 = document.createElementNS(svgNS, "path");
+    p3.setAttribute("d", "M12 16v-5");
+
+    const p4 = document.createElementNS(svgNS, "path");
+    p4.setAttribute("d", "M16 16v-3a2 2 0 0 0-4 0");
+
+    svg.append(rect, p1, p2, p3, p4);
+    return svg;
+  }
+
+  const globe = document.createElementNS(svgNS, "circle");
+  globe.setAttribute("cx", "12");
+  globe.setAttribute("cy", "12");
+  globe.setAttribute("r", "10");
+  svg.appendChild(globe);
+  return svg;
+}
+
 function renderContact(contact) {
-  els.contactLocation.textContent = contact.location ? `Location: ${contact.location}` : "";
+  els.contactLocation.textContent = contact.location || "";
   els.contactEmail.textContent = contact.email;
   els.contactEmail.href = `mailto:${contact.email}`;
 
@@ -234,11 +296,15 @@ function renderContact(contact) {
   (contact.socialLinks || []).forEach((social) => {
     const li = document.createElement("li");
     const a = document.createElement("a");
-    a.className = "btn btn-secondary";
+    a.className = "btn btn-secondary social-btn";
     a.href = social.url;
     a.target = "_blank";
     a.rel = "noopener noreferrer";
-    a.textContent = social.label;
+
+    const labelSpan = document.createElement("span");
+    labelSpan.textContent = social.label;
+
+    a.append(createSocialIcon(social.label), labelSpan);
     li.appendChild(a);
     els.socialLinks.appendChild(li);
   });
@@ -269,26 +335,16 @@ async function loadPortfolio() {
   }
 }
 
-/* Interactive Feature 1: Mobile Menu Toggle */
-els.menuToggle.addEventListener("click", () => {
-  const isOpen = els.primaryNav.classList.toggle("is-open");
-  els.menuToggle.setAttribute("aria-expanded", String(isOpen));
-});
-
-els.navLinks.forEach((link) => {
-  link.addEventListener("click", () => {
-    els.primaryNav.classList.remove("is-open");
-    els.menuToggle.setAttribute("aria-expanded", "false");
-  });
-});
-
-/* Interactive Feature 2: Dark / Light Mode Toggle */
+/* Interactive Feature 1: Dark / Light Mode Icon Toggle */
 function applyTheme(theme) {
   document.documentElement.setAttribute("data-theme", theme);
   localStorage.setItem("portfolio-theme", theme);
   const isDark = theme === "dark";
   els.themeToggle.setAttribute("aria-pressed", String(isDark));
-  els.themeToggle.textContent = isDark ? "Light Mode" : "Dark Mode";
+  els.themeToggle.setAttribute(
+    "aria-label",
+    isDark ? "Switch to light mode" : "Switch to dark mode",
+  );
 }
 
 const savedTheme = localStorage.getItem("portfolio-theme") || "light";
@@ -299,7 +355,7 @@ els.themeToggle.addEventListener("click", () => {
   applyTheme(current === "dark" ? "light" : "dark");
 });
 
-/* Interactive Feature 3: Live Project Search */
+/* Interactive Feature 2: Live Project Search */
 els.projectSearch.addEventListener("input", (event) => {
   state.searchQuery = event.target.value;
   if (state.data && Array.isArray(state.data.projects)) {
@@ -307,17 +363,28 @@ els.projectSearch.addEventListener("input", (event) => {
   }
 });
 
-/* Interactive Feature 4: Active Navigation Highlight & Back-to-Top */
+/* Interactive Feature 3: Active Navigation Highlight & Back-to-Top */
 function updateActiveNav() {
-  const sections = ["home", "about", "skills", "projects", "education", "contact"];
+  const sections = [
+    "home",
+    "about",
+    "skills",
+    "projects",
+    "education",
+    "contact",
+  ];
   let currentId = "home";
 
   sections.forEach((id) => {
     const sec = document.getElementById(id);
-    if (sec && sec.getBoundingClientRect().top <= 140) {
+    if (sec && sec.getBoundingClientRect().top <= 160) {
       currentId = id;
     }
   });
+
+  if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 24) {
+    currentId = "contact";
+  }
 
   els.navLinks.forEach((link) => {
     const matches = link.getAttribute("href") === `#${currentId}`;
@@ -326,6 +393,7 @@ function updateActiveNav() {
 }
 
 window.addEventListener("scroll", updateActiveNav, { passive: true });
+window.addEventListener("resize", updateActiveNav, { passive: true });
 
 els.backToTop.addEventListener("click", () => {
   window.scrollTo({ top: 0, behavior: "smooth" });

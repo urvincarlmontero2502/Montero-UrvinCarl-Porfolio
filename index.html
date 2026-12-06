@@ -4,6 +4,15 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Portfolio | Loading...</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="images/logo.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="images/logo.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="images/logo.png" />
+    <link rel="apple-touch-icon" href="images/logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet" />
     <link rel="stylesheet" href="css/style.css" />
   </head>
   <body id="top">
@@ -11,17 +20,14 @@
 
     <header class="site-header">
       <div class="container header-inner">
-        <a href="#top" class="brand-link" id="brand-name">Portfolio</a>
-
-        <button
-          type="button"
-          id="menu-toggle"
-          class="icon-btn menu-toggle"
-          aria-expanded="false"
-          aria-controls="primary-nav"
-          aria-label="Toggle navigation menu">
-          Menu
-        </button>
+       <a href="#top" class="brand-link" aria-label="Home">
+          <img
+            src="images/logo.png"
+            alt="Portfolio logo"
+            class="brand-logo"
+            width="64"
+            height="64" />
+        </a>
 
         <nav
           id="primary-nav"
@@ -41,8 +47,43 @@
           type="button"
           id="theme-toggle"
           class="btn btn-secondary theme-toggle"
-          aria-pressed="false">
-          Dark Mode
+          aria-pressed="false"
+          aria-label="Switch to dark mode"
+          title="Toggle color theme">
+          <svg
+            class="icon-moon"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+          <svg
+            class="icon-sun"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2" />
+            <path d="M12 20v2" />
+            <path d="m4.93 4.93 1.41 1.41" />
+            <path d="m17.66 17.66 1.41 1.41" />
+            <path d="M2 12h2" />
+            <path d="M20 12h2" />
+            <path d="m6.34 17.66-1.41 1.41" />
+            <path d="m19.07 4.93-1.41 1.41" />
+          </svg>
         </button>
       </div>
     </header>
@@ -146,13 +187,43 @@
           aria-labelledby="contact-heading">
           <h2 id="contact-heading" class="section-title">Contact</h2>
           <div class="card contact-card">
-            <p id="contact-location" class="contact-location"></p>
-            <p>
-              <strong>Email:</strong>
+            <p class="contact-item">
+              <svg
+                class="contact-icon"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              <span id="contact-location" class="contact-location"></span>
+            </p>
+
+            <p class="contact-item">
+              <svg
+                class="contact-icon"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true">
+                <rect width="20" height="16" x="2" y="4" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
               <a id="contact-email" href="#" class="inline-link"></a>
             </p>
+
             <div class="social-row">
-              <strong>Profiles:</strong>
               <ul id="social-links" class="social-list"></ul>
             </div>
           </div>
@@ -163,8 +234,24 @@
     <footer class="site-footer">
       <div class="container footer-inner">
         <p id="footer-text"></p>
-        <button type="button" id="back-to-top" class="btn btn-secondary">
-          Back to Top
+        <button
+          type="button"
+          id="back-to-top"
+          class="btn btn-secondary back-to-top"
+          aria-label="Back to top"
+          title="Back to top">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true">
+            <path d="m18 15-6-6-6 6" />
+          </svg>
         </button>
       </div>
     </footer>
