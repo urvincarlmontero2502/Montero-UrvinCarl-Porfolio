@@ -1,0 +1,111 @@
+{
+  "personalInfo": {
+    "fullName": "Urvin Carl M. Montero",
+    "role": "Information Technology Student & Full-Stack Web Developer",
+    "tagline": "Building practical web systems, clean databases, and responsive user interfaces.",
+    "profileImage": "images/profile.jpg",
+    "profileAlt": "Portrait of Urvin Carl M. Montero",
+    "ctaLabel": "Explore My Projects",
+    "ctaLink": "#projects",
+    "siteTitle": "Urvin Carl M. Montero | IT Portfolio",
+    "copyright": "© 2026 Urvin Carl M. Montero. All rights reserved."
+  },
+  "about": {
+    "heading": "About Me",
+    "introduction": "I am an Information Technology student at Caraga State University focused on building reliable web applications and structured data systems for real-world workflows.",
+    "background": "My coursework covers object-oriented programming, database management, system integration and architecture, integrative programming, and machine learning, alongside hands-on development with PHP/Laravel, JavaScript/React, and SQL databases.",
+    "interests": [
+      "Full-stack web application development and REST API design",
+      "Relational database modeling with PostgreSQL and MySQL",
+      "Practical digital tools for local communities and agriculture",
+      "Responsive UI engineering and accessible web design"
+    ],
+    "goals": "My goal is to grow as a software engineer capable of delivering maintainable, user-centered systems from planning and database design through cloud deployment."
+  },
+  "skills": [
+    {
+      "category": "Frontend & UI",
+      "items": [
+        "HTML5 & Semantic Markup",
+        "CSS3 (Flexbox & Grid)",
+        "Vanilla JavaScript & React"
+      ]
+    },
+    {
+      "category": "Backend & Databases",
+      "items": [
+        "PHP & Laravel",
+        "PostgreSQL & MySQL",
+        "RESTful APIs & JSON"
+      ]
+    },
+    {
+      "category": "Tools & Deployment",
+      "items": [
+        "Git & GitHub / GitHub Pages",
+        "Vercel, Render & Supabase",
+        "API Testing & Issue Tracking"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "jabonga-scheduler",
+      "title": "Municipal Facility & Utility Vehicle Scheduling System",
+      "category": "Web Systems",
+      "description": "Web-based real-time scheduling application built for coordinating municipal facilities and utility vehicle/equipment requests in Jabonga, Agusan del Norte.",
+      "image": "images/project1.jpg",
+      "imageAlt": "Interface preview of the Municipal Facility and Utility Vehicle Scheduling System",
+      "technologies": ["React", "Laravel", "MySQL", "REST API"],
+      "link": "https://github.com/"
+    },
+    {
+      "id": "intervia-marketplace",
+      "title": "Intervia Agricultural Marketplace Concept",
+      "category": "Full-Stack",
+      "description": "Digital marketplace concept designed to connect local fruit and vegetable farmers in the Caraga region directly with regional buyers.",
+      "image": "images/project2.jpg",
+      "imageAlt": "Preview of the Intervia agricultural marketplace platform layout",
+      "technologies": ["HTML5", "CSS3", "JavaScript", "PostgreSQL"],
+      "link": "https://github.com/"
+    },
+    {
+      "id": "it110-json-portfolio",
+      "title": "JSON-Driven Personal Portfolio",
+      "category": "Frontend",
+      "description": "Dynamic static portfolio website powered by fetch() and data/portfolio.json with client-side filtering, search, theme toggle, and responsive layout.",
+      "image": "images/project3.jpg",
+      "imageAlt": "Preview of the JSON-driven personal portfolio website",
+      "technologies": ["HTML5", "CSS3", "Vanilla JS", "JSON"],
+      "link": "https://github.com/"
+    }
+  ],
+  "education": [
+    {
+      "institution": "Caraga State University",
+      "program": "Bachelor of Science in Information Technology",
+      "period": "Present",
+      "description": "Coursework and academic projects in Object-Oriented Programming, Advanced Database Management Systems, System Integration and Architecture, Integrative Programming Technologies, and Machine Learning."
+    },
+    {
+      "institution": "Jabonga National High School",
+      "program": "Secondary Education",
+      "period": "Completed",
+      "description": "Completed secondary education in Jabonga, Agusan del Norte."
+    }
+  ],
+  "contact": {
+    "email": "urvincarl.montero@example.com",
+    "location": "Jabonga, Agusan del Norte, Philippines",
+    "socialLinks": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/"
+      },
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/"
+      }
+    ]
+  }
+}

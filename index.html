@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio | Loading...</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-link" id="brand-name">Portfolio</a>
+
+      <button
+        type="button"
+        id="menu-toggle"
+        class="icon-btn menu-toggle"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        aria-label="Toggle navigation menu"
+      >
+        Menu
+      </button>
+
+      <nav id="primary-nav" class="primary-nav" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="#home" class="nav-link active">Home</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#skills" class="nav-link">Skills</a></li>
+          <li><a href="#projects" class="nav-link">Projects</a></li>
+          <li><a href="#education" class="nav-link">Education</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <button
+        type="button"
+        id="theme-toggle"
+        class="btn btn-secondary theme-toggle"
+        aria-pressed="false"
+      >
+        Dark Mode
+      </button>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <div id="status-banner" class="status-banner" role="status" aria-live="polite">
+      <p id="status-message">Loading portfolio data from <code>data/portfolio.json</code>...</p>
+    </div>
+
+    <div id="portfolio-content" class="portfolio-content hidden">
+      <section id="home" class="hero-section" aria-labelledby="hero-name">
+        <div class="hero-text">
+          <p class="hero-role" id="hero-role"></p>
+          <h1 id="hero-name" class="hero-title"></h1>
+          <p id="hero-tagline" class="hero-tagline"></p>
+          <div class="hero-actions">
+            <a id="hero-cta" href="#projects" class="btn btn-primary"></a>
+          </div>
+        </div>
+        <div class="hero-media">
+          <img id="hero-image" src="images/profile.jpg" alt="" class="profile-img" />
+        </div>
+      </section>
+
+      <section id="about" class="section-block" aria-labelledby="about-heading">
+        <h2 id="about-heading" class="section-title">About Me</h2>
+        <div class="about-grid">
+          <article class="card">
+            <h3>Introduction &amp; Background</h3>
+            <p id="about-intro"></p>
+            <p id="about-background"></p>
+          </article>
+          <article class="card">
+            <h3>Interests &amp; Goals</h3>
+            <ul id="about-interests" class="detail-list"></ul>
+            <p id="about-goals" class="about-goals"></p>
+          </article>
+        </div>
+      </section>
+
+      <section id="skills" class="section-block" aria-labelledby="skills-heading">
+        <h2 id="skills-heading" class="section-title">Skills</h2>
+        <div id="skills-grid" class="skills-grid"></div>
+      </section>
+
+      <section id="projects" class="section-block" aria-labelledby="projects-heading">
+        <div class="section-header-row">
+          <h2 id="projects-heading" class="section-title">Projects</h2>
+          <div class="project-controls">
+            <div id="project-filters" class="filter-group" role="group" aria-label="Filter projects by category"></div>
+            <label for="project-search" class="visually-hidden">Search projects</label>
+            <input
+              type="search"
+              id="project-search"
+              class="search-input"
+              placeholder="Search title or tech..."
+            />
+          </div>
+        </div>
+        <div id="projects-grid" class="projects-grid"></div>
+        <p id="projects-empty" class="empty-state hidden">No projects match your current filter or search.</p>
+      </section>
+
+      <section id="education" class="section-block" aria-labelledby="education-heading">
+        <h2 id="education-heading" class="section-title">Education</h2>
+        <div id="education-list" class="education-list"></div>
+      </section>
+
+      <section id="contact" class="section-block" aria-labelledby="contact-heading">
+        <h2 id="contact-heading" class="section-title">Contact</h2>
+        <div class="card contact-card">
+          <p id="contact-location" class="contact-location"></p>
+          <p>
+            <strong>Email:</strong>
+            <a id="contact-email" href="#" class="inline-link"></a>
+          </p>
+          <div class="social-row">
+            <strong>Profiles:</strong>
+            <ul id="social-links" class="social-list"></ul>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p id="footer-text"></p>
+      <button type="button" id="back-to-top" class="btn btn-secondary">Back to Top</button>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
