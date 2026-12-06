@@ -1,12 +1,15 @@
 # JSON-Driven Personal Portfolio Website
 
 ## Author
+
 Urvin Carl M. Montero
 
 ## Description
+
 A responsive personal portfolio website built for **IT 110** where all profile details, skills, projects, education history, and contact links are stored in `data/portfolio.json` and dynamically rendered into `index.html` using vanilla JavaScript `fetch()` and DOM manipulation.
 
 ## Technologies Used
+
 - HTML5 (Semantic elements)
 - CSS3 (CSS Variables, Flexbox, CSS Grid, Media Queries)
 - Vanilla JavaScript (`fetch()`, `try/catch`, DOM rendering, event listeners)
@@ -14,6 +17,7 @@ A responsive personal portfolio website built for **IT 110** where all profile d
 - GitHub & GitHub Pages
 
 ## Features
+
 - Dynamic content loading from `data/portfolio.json` with loading and error states
 - Responsive mobile navigation menu
 - Light / Dark theme toggle with `localStorage` persistence
@@ -21,7 +25,6 @@ A responsive personal portfolio website built for **IT 110** where all profile d
 - Active section navigation highlighting and Back-to-Top button
 
 ## Links
-- **GitHub Repository:** `https://github.com/<your-username>/<your-repo-name>`
-- **Live GitHub Pages Site:** `https://<your-username>.github.io/<your-repo-name>/`
-# Montero-UrvinCarl-Porfolio
-# Montero-UrvinCarl-Porfolio
+
+- GitHub Repository: `https://github.com/urvincarlmontero2502/Montero_UrvinCarl_FVGW1`
+- Live GitHub Pages Site: ` https://urvincarlmontero2502.github.io/Montero_UrvinCarl_FVGW1/`
